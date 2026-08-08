@@ -1,0 +1,809 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy 20th Birthday Sanika 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #f8e5ff, #fff1f7);
+    color: #57233f;
+    overflow-x: hidden;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 22px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+}
+
+.hero-box {
+    max-width: 850px;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-text {
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: #c34b7d;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(70px, 15vw, 150px);
+    color: #d43c78;
+    margin: 10px 0;
+    text-shadow: 3px 3px white;
+}
+
+.hero h2 {
+    font-size: clamp(25px, 6vw, 50px);
+    color: #6b3153;
+}
+
+.hero p {
+    margin: 25px auto;
+    max-width: 650px;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #d94d85;
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    margin-top: 15px;
+    box-shadow: 0 10px 25px rgba(217, 77, 133, 0.3);
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.button:hover {
+    transform: scale(1.08);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 80px 20px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255,255,255,0.78);
+    border-radius: 30px;
+    padding: 40px 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 15px 40px rgba(130, 50, 90, 0.12);
+    backdrop-filter: blur(10px);
+}
+
+.title {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #d43c78;
+    margin-bottom: 25px;
+}
+
+.text {
+    text-align: center;
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* AGE */
+
+.age {
+    text-align: center;
+}
+
+.age-number {
+    font-family: 'Great Vibes', cursive;
+    font-size: 150px;
+    color: #d43c78;
+    text-shadow: 5px 5px white;
+}
+
+/* MEMORY */
+
+.memory-box {
+    background: #fff4f8;
+    border-left: 5px solid #dc5688;
+    border-radius: 20px;
+    padding: 22px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+/* PLANS */
+
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.plan {
+    background: #fff5fa;
+    border-radius: 25px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.plan:hover {
+    transform: translateY(-8px);
+}
+
+.plan .emoji {
+    font-size: 45px;
+}
+
+.plan h3 {
+    margin: 12px 0;
+    color: #c43d75;
+}
+
+/* PHOTOS */
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.photo {
+    height: 230px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ffd4e5, #ead7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #a2486e;
+    border: 2px dashed white;
+}
+
+/* MESSAGE */
+
+.letter {
+    background: #fff7fb;
+    border-radius: 25px;
+    padding: 35px;
+    line-height: 2;
+    font-size: 17px;
+    text-align: center;
+}
+
+/* SURPRISE */
+
+.surprise {
+    text-align: center;
+}
+
+.hidden-message {
+    display: none;
+    margin-top: 30px;
+    animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.hidden-message h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 50px;
+    color: #d43c78;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    color: #a45376;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .plans,
+    .photos {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 30px 20px;
+    }
+
+    .age-number {
+        font-size: 110px;
+    }
+
+    .title {
+        font-size: 45px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- FLOATING HEARTS -->
+
+<script>
+const hearts = ["💗","💕","💖","💓","🎀","✨"];
+
+for(let i = 0; i < 30; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDelay = Math.random() * 7 + "s";
+
+    heart.style.animationDuration =
+        5 + Math.random() * 5 + "s";
+
+    document.body.appendChild(heart);
+}
+</script>
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="hero-box">
+
+        <div class="small-text">
+            A LITTLE SOMETHING FOR MY FAVOURITE PERSON
+        </div>
+
+        <h1>Sanika</h1>
+
+        <h2>is turning 20! 🎂💗</h2>
+
+        <p>
+            To my baby, my BFF, my person...
+            this little website is just for you.
+            Because you deserve more than just a birthday message. 🥹
+        </p>
+
+        <a href="#birthday" class="button">
+            Open your surprise 💌
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- AGE -->
+
+<section id="birthday">
+
+    <div class="card age">
+
+        <div class="title">
+            Look who's 20...
+        </div>
+
+        <div class="age-number">
+            20
+        </div>
+
+        <p class="text">
+            TWENTY!!! 😭🎀
+            <br>
+            How did my baby grow up this fast?
+        </p>
+
+    </div>
+
+
+    <!-- FRIENDSHIP -->
+
+    <div class="card">
+
+        <div class="title">
+            How it all started 🌷
+        </div>
+
+        <p class="text">
+
+            Our friendship started with...
+
+            <br><br>
+
+            <b>
+                "Sanika didi... 6:30 wake up."
+            </b>
+
+            😭😂
+
+            <br><br>
+
+            And somehow those little moments
+            turned into one of the most beautiful
+            friendships of my life.
+
+            <br><br>
+
+            You were always so understanding,
+            and I don't think you even realise
+            how special you became to me.
+
+        </p>
+
+    </div>
+
+
+    <!-- LAUGHING -->
+
+    <div class="card">
+
+        <div class="title">
+            Nobody makes me laugh like you 😂
+        </div>
+
+        <p class="text">
+
+            There isn't one specific funny moment...
+
+            <br><br>
+
+            Because honestly...
+
+            <br>
+
+            <b>
+                I JUST LAUGH SO MUCH WITH YOU
+            </b>
+
+            😭😂
+
+            <br><br>
+
+            Like literally until
+
+            <b>
+                I TURN RED.
+            </b>
+
+            ❤️
+
+            <br><br>
+
+            Every random conversation somehow
+            becomes a memory with you.
+
+        </p>
+
+    </div>
+
+
+    <!-- MEMORIES -->
+
+    <div class="card">
+
+        <div class="title">
+            Our memories 📸
+        </div>
+
+        <p class="text">
+            Replace these boxes with our actual pictures. 💗
+        </p>
+
+        <div class="photos">
+
+            <div class="photo">
+                📸
+                <br><br>
+                OUR FIRST MEMORY
+            </div>
+
+            <div class="photo">
+                💗
+                <br><br>
+                MY FAVOURITE PHOTO
+            </div>
+
+            <div class="photo">
+                😂
+                <br><br>
+                OUR CHAOS
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FUTURE -->
+
+    <div class="card">
+
+        <div class="title">
+            Things we still have to do 🥹
+        </div>
+
+        <div class="plans">
+
+            <div class="plan">
+
+                <div class="emoji">
+                    🏔️
+                </div>
+
+                <h3>
+                    LADAKH
+                </h3>
+
+                <p>
+                    One day...
+                    just us, mountains
+                    and unlimited memories.
+                </p>
+
+            </div>
+
+
+            <div class="plan">
+
+                <div class="emoji">
+                    🌸
+                </div>
+
+                <h3>
+                    THE SUMMER I TURNED PRETTY
+                </h3>
+
+                <p>
+                    Our watching,
+                    discussing and
+                    screaming era.
+                </p>
+
+            </div>
+
+
+            <div class="plan">
+
+                <div class="emoji">
+                    💗
+                </div>
+
+                <h3>
+                    PRAGENCY
+                </h3>
+
+                <p>
+                    Obviously this
+                    belongs on our list too. 😭
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LETTER -->
+
+    <div class="card">
+
+        <div class="title">
+            A message for my Sanika 💌
+        </div>
+
+        <div class="letter">
+
+            Sanikaaa baby,
+
+            <br><br>
+
+            I love you so muchhh 🥹💗
+
+            <br><br>
+
+            You’re not just my BFF,
+            you're my person.
+
+            <br><br>
+
+            From our crazy talks,
+            laughing until I literally turn red 😂,
+            to all the little moments that became
+            our memories...
+
+            <br><br>
+
+            I wouldn't trade this friendship
+            for anything.
+
+            <br><br>
+
+            And obviously...
+
+            <br>
+
+            <b>
+                Ladakh + The Summer I Turned Pretty
+                + Pragency
+            </b>
+
+            😭🫶🏻
+
+            <br><br>
+
+            We HAVE to experience all of it together!
+
+            <br><br>
+
+            I love you till my last breath, baby.
+
+            <br><br>
+
+            And even if God ever tries to
+            break our friendship...
+
+            <br><br>
+
+            <b>
+                I'LL FIGHT WITH HIM FOR YOU.
+            </b>
+
+            😭❤️‍🩹
+
+            <br><br>
+
+            Here's to 20.
+
+            <br>
+
+            Here's to us.
+
+            <br>
+
+            Here's to every memory we've already made.
+
+            <br>
+
+            And here's to all the crazy memories
+            we haven't made yet.
+
+            <br><br>
+
+            <b>
+                Happy 20th Birthday,
+                Sanika baby. 🎂🎀
+            </b>
+
+            <br><br>
+
+            <b>
+                I LOVE YOU ENDLESSLY. ❤️
+            </b>
+
+        </div>
+
+    </div>
+
+
+    <!-- SURPRISE -->
+
+    <div class="card surprise">
+
+        <div class="title">
+            One last surprise 🎁
+        </div>
+
+        <p class="text">
+            Sanika, click this.
+            <br>
+            And don't cheat. 😭
+        </p>
+
+        <button class="button" onclick="showSurprise()">
+            CLICK ME 💗
+        </button>
+
+
+        <div id="surprise" class="hidden-message">
+
+            <h2>
+                YOU ARE STUCK WITH ME FOREVER. 🥹💗
+            </h2>
+
+            <p class="text">
+
+                No matter how many fights...
+
+                <br>
+
+                No matter how annoying we become...
+
+                <br>
+
+                No matter what happens...
+
+                <br><br>
+
+                <b>
+                    YOU'RE STILL MY BFF.
+                </b>
+
+                🫂💗
+
+                <br><br>
+
+                Now come here and give me
+                a birthday hug. 😭🎀
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    Made with ❤️ for Sanika's 20th birthday.
+
+    <br><br>
+
+    Forever your BFF 🎀
+
+</footer>
+
+
+<script>
+
+function showSurprise() {
+
+    document.getElementById("surprise").style.display = "block";
+
+    // Heart explosion
+
+    for(let i = 0; i < 40; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML =
+            ["💗","💕","💖","🎀","✨","🥹"]
+            [Math.floor(Math.random() * 6)];
+
+        heart.style.position = "fixed";
+
+        heart.style.left = "50%";
+
+        heart.style.top = "50%";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        heart.style.zIndex = "999";
+
+        heart.style.transition =
+            "all 1.5s ease";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+
+            heart.style.transform =
+                `translate(
+                ${(Math.random()-0.5)*700}px,
+                ${(Math.random()-0.5)*700}px
+                ) rotate(${Math.random()*720}deg)`;
+
+            heart.style.opacity = "0";
+
+        }, 50);
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 1600);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```
